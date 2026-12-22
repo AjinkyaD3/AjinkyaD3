@@ -1,11 +1,12 @@
 {
- "total": 2,
+ "total": 3,
  "visitors": {
   "AjinkyaD3": {
-   "count": 2,
+   "count": 3,
    "recent": [
     1797955458,
-    1797955477
+    1797955477,
+    1797955500
    ]
   }
  },
@@ -13,6 +14,12 @@
   "AjinkyaD3"
  ],
  "log": [
+  {
+   "user": "AjinkyaD3",
+   "path": "/coffee",
+   "status": "418 I'm a teapot",
+   "from": "cache"
+  },
   {
    "user": "AjinkyaD3",
    "path": "/chai",
