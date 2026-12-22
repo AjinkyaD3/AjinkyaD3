@@ -11,40 +11,40 @@ on:
 permissions:
   contents: write
   issues: write
+# GitHub keeps one running and one waiting run per group and drops the rest.
+# That is fine here: every run answers every open request, so the run that is
+# kept also covers the visitors whose own run was dropped.
 concurrency:
   group: readme
   cancel-in-progress: false
 jobs:
   serve:
-    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'GET /')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
       GITHUB_TOKEN: ${{ github.token }}
-      GH_TOKEN: ${{ github.token }}
-      # Visitor input only ever reaches the script as environment variables.
-      VISITOR: ${{ github.event.issue.user.login }}
-      TITLE: ${{ github.event.issue.title }}
+      # Only the issue number. The script reads titles and names from the API,
+      # so nothing a visitor types ever reaches the shell.
       ISSUE: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-      - if: github.event_name == 'issues'
-        run: python3 scripts/server.py request
-      - if: github.event_name != 'issues'
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Answer visitors
+        run: python3 scripts/server.py serve
+      - name: Redraw the city and check the sites
+        if: github.event_name != 'issues'
         run: python3 scripts/server.py refresh
       - name: Save
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets data 2>/dev/null || git add README.md assets
+          git add README.md assets data
           git diff --cached --quiet && exit 0
           git commit -qm "Update README"
-          git pull -q --rebase origin main
-          git push -q
-      - name: Reply
-        if: github.event_name == 'issues'
-        run: |
-          gh issue comment "$ISSUE" --body-file reply.md
-          gh issue close "$ISSUE"
+          git pull -q --rebase origin "$BRANCH"
+          git push -q origin "HEAD:$BRANCH"
+      - name: Reply and close
+        run: python3 scripts/server.py reply
