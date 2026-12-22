@@ -1,10 +1,11 @@
 {
- "total": 1,
+ "total": 2,
  "visitors": {
   "AjinkyaD3": {
-   "count": 1,
+   "count": 2,
    "recent": [
-    1797955458
+    1797955458,
+    1797955477
    ]
   }
  },
@@ -12,6 +13,12 @@
   "AjinkyaD3"
  ],
  "log": [
+  {
+   "user": "AjinkyaD3",
+   "path": "/chai",
+   "status": "200 OK",
+   "from": "cache"
+  },
   {
    "user": "AjinkyaD3",
    "path": "/hello",
