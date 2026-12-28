@@ -1,5 +1,5 @@
 {
- "total": 4,
+ "total": 5,
  "visitors": {
   "AjinkyaD3": {
    "count": 4,
@@ -9,12 +9,25 @@
     1797955500,
     1797955541
    ]
+  },
+  "avadhut-noola": {
+   "count": 1,
+   "recent": [
+    1798467135
+   ]
   }
  },
  "cache": [
+  "avadhut-noola",
   "AjinkyaD3"
  ],
  "log": [
+  {
+   "user": "avadhut-noola",
+   "path": "/chai",
+   "status": "200 OK",
+   "from": "database"
+  },
   {
    "user": "AjinkyaD3",
    "path": "/resume",
@@ -40,5 +53,11 @@
    "from": "database"
   }
  ],
- "replies": {}
+ "replies": {
+  "9": [
+   "200 OK",
+   "One cutting chai, coming up.",
+   "database"
+  ]
+ }
 }
